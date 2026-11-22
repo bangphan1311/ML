@@ -1,0 +1,107 @@
+exact te
+=============================================
+--- KẾT QUẢ TỪNG FOLD ---
+ fold  ROC-AUC   AUC-PR  Precision   Recall
+    0 0.944467 0.498597   0.755307 0.289260
+    1 0.948175 0.510654   0.750763 0.315654
+    2 0.951192 0.525382   0.774228 0.310950
+    3 0.946456 0.509730   0.764770 0.298973
+    4 0.941692 0.493123   0.754995 0.307100
+
+=============================================
+--- TỔNG KẾT ĐÁNH GIÁ OUT-OF-FOLD (OOF) ---
+OOF ROC-AUC   : 0.9463
+OOF AUC-PR    : 0.5072
+OOF Precision : 0.7599 (với threshold = 0.5)
+OOF Recall    : 0.3044 (với threshold = 0.5)
+
+------------------------------------------------------------------------------------------
+bin te; random stength =2
+==================================================
+--- KẾT QUẢ ĐÁNH GIÁ TỪNG FOLD ---
+ fold  ROC-AUC   AUC-PR  Precision   Recall
+    0 0.943981 0.496369   0.760227 0.286264
+    1 0.948306 0.512008   0.754082 0.316082
+    2 0.951004 0.524893   0.775027 0.307956
+    3 0.946232 0.510809   0.765727 0.301967
+    4 0.941679 0.492959   0.751295 0.310094
+
+==================================================
+--- TỔNG KẾT ĐÁNH GIÁ OOF CATBOOST (BIN TE + EXACT TE) ---
+OOF ROC-AUC   : 0.9462
+OOF AUC-PR    : 0.5069
+OOF Precision : 0.7611 (với threshold = 0.5)
+OOF Recall    : 0.3045 (với threshold = 0.5)
+
+------------------------------------------------------------------------------------------
+bin te, random strength =1
+==================================================
+--- KẾT QUẢ ĐÁNH GIÁ TỪNG FOLD ---
+ fold  ROC-AUC   AUC-PR  Precision   Recall
+    0 0.944460 0.498026   0.757271 0.289688
+    1 0.948252 0.510702   0.748980 0.313944
+    2 0.951124 0.525148   0.775293 0.311377
+    3 0.946552 0.509600   0.755889 0.301967
+    4 0.941578 0.492106   0.757353 0.308383
+
+==================================================
+--- TỔNG KẾT ĐÁNH GIÁ OOF CATBOOST (BIN TE + EXACT TE) ---
+OOF ROC-AUC   : 0.9463
+OOF AUC-PR    : 0.5068
+OOF Precision : 0.7589 (với threshold = 0.5)
+OOF Recall    : 0.3051 (với threshold = 0.5)
+------------------------------------------------------------------------------------------
+QUANTILE TE
+==================================================
+--- KẾT QUẢ ĐÁNH GIÁ TỪNG FOLD (QUANTILE TE) ---
+ fold  ROC-AUC   AUC-PR  Precision   Recall
+    0 0.943255 0.490467   0.742574 0.288832
+    1 0.946778 0.507986   0.752832 0.312660
+    2 0.950357 0.520671   0.779716 0.305817
+    3 0.945172 0.506042   0.764962 0.300684
+    4 0.941422 0.491346   0.743372 0.299829
+
+==================================================
+--- TỔNG KẾT ĐÁNH GIÁ OOF CATBOOST (QUANTILE TE ONLY) ---
+OOF ROC-AUC   : 0.9453
+OOF AUC-PR    : 0.5030
+OOF Precision : 0.7566 (với threshold = 0.5)
+OOF Recall    : 0.3016 (với threshold = 0.5)
+==================================================
+------------------------------------------------------------------------------------------
+EXACT TARGET ENCODING WITH ALL NUMBER FEATURE
+=============================================
+--- KẾT QUẢ TỪNG FOLD ---
+ fold  ROC-AUC   AUC-PR  Precision   Recall
+    0 0.946167 0.503812   0.755676 0.299101
+    1 0.949364 0.518010   0.746370 0.329769
+    2 0.953217 0.537052   0.777549 0.322926
+    3 0.948087 0.515452   0.764957 0.306245
+    4 0.942501 0.501292   0.739042 0.310094
+
+=============================================
+--- TỔNG KẾT ĐÁNH GIÁ OUT-OF-FOLD (OOF) ---
+OOF ROC-AUC   : 0.9478
+OOF AUC-PR    : 0.5147
+OOF Precision : 0.7565 (với threshold = 0.5)
+OOF Recall    : 0.3136 (với threshold = 0.5)
+=============================================
+
+iterations=2000,
+        learning_rate=0.05,
+        loss_function='Logloss',
+        bootstrap_type='Bayesian',
+        bagging_temperature=0.0,
+        depth=4,
+        l2_leaf_reg=2.7,
+        random_strength=1.0,
+        eval_metric='AUC',
+        task_type='GPU',
+        random_seed=42 + fold,
+        early_stopping_rounds=100,
+        verbose=100
+--- BẢNG ĐÁNH GIÁ 4 CHỈ SỐ MÔ HÌNH SAU KHI FINE-TUNE (GPU) ---
+OOF ROC-AUC   : 0.9481
+OOF AUC-PR    : 0.5181
+OOF Precision : 0.7544 (với threshold = 0.5)
+OOF Recall    : 0.3182 (với threshold = 0.5)

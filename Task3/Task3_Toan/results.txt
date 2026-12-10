@@ -1,0 +1,26 @@
+OVERALL 5-FOLD OOF ROC-AUC   : 0.947764
+OVERALL 5-FOLD OOF PR-AUC    : 0.516740
+OVERALL 5-FOLD OOF PRECISION : 0.41926
+OVERALL 5-FOLD OOF RECALL    : 0.56814
+Đã lưu submission (.\submission_catboost_1to10_fe_agg.csv) và mảng OOF/Test thành công!
+
+==================================================
+OVERALL 5-FOLD OOF ROC-AUC   : 0.948664
+OVERALL 5-FOLD OOF PR-AUC    : 0.522828
+OVERALL 5-FOLD OOF PRECISION : 0.41841
+OVERALL 5-FOLD OOF RECALL    : 0.56857
+
+GLM+GLM_LightGBM: seed=42
+Fold 0 | GLM AUC: 0.94711 | GLM+LGB ROC-AUC: 0.94944 | PR-AUC: 0.51973 | Trees: 973 (107.1s)
+Fold 1 | GLM AUC: 0.94821 | GLM+LGB ROC-AUC: 0.95120 | PR-AUC: 0.53804 | Trees: 1733 (127.1s)
+Fold 2 | GLM AUC: 0.95247 | GLM+LGB ROC-AUC: 0.95535 | PR-AUC: 0.55203 | Trees: 1259 (100.3s)
+Fold 3 | GLM AUC: 0.94790 | GLM+LGB ROC-AUC: 0.95149 | PR-AUC: 0.53752 | Trees: 1960 (112.7s)
+Fold 4 | GLM AUC: 0.94256 | GLM+LGB ROC-AUC: 0.94551 | PR-AUC: 0.51593 | Trees: 1118 (101.4s)
+
+==================================================
+GLM ONLY 5-FOLD OOF ROC-AUC  : 0.947620
+GLM+GBDT 5-FOLD OOF ROC-AUC  : 0.950567
+GLM+GBDT 5-FOLD OOF PR-AUC   : 0.532385
+GLM+GBDT 5-FOLD OOF PRECISION: 0.75917
+GLM+GBDT 5-FOLD OOF RECALL   : 0.33467
+Đã lưu submission (./GLM_LightGBM\submission_glm_gbdt.csv) và mảng OOF/Test thành công!

@@ -1,0 +1,7 @@
+[
+  "merchant_category",
+  "card_type",
+  "auth_method",
+  "channel",
+  "device_type"
+]

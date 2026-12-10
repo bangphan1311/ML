@@ -105,3 +105,78 @@ OOF ROC-AUC   : 0.9481
 OOF AUC-PR    : 0.5181
 OOF Precision : 0.7544 (với threshold = 0.5)
 OOF Recall    : 0.3182 (với threshold = 0.5)
+
+
+============================================================
+LIGHTGBM 5-FOLD (TRAINED MODEL)
+--- KẾT QUẢ TỪNG FOLD ---
+Fold 0: ROC-AUC=0.9459, AUC-PR=0.5017, Precision=0.7391, Recall=0.2982
+Fold 1: ROC-AUC=0.9493, AUC-PR=0.5201, Precision=0.7606, Recall=0.3234
+Fold 2: ROC-AUC=0.9521, AUC-PR=0.5321, Precision=0.7725, Recall=0.3311
+Fold 3: ROC-AUC=0.9474, AUC-PR=0.5125, Precision=0.7550, Recall=0.3045
+Fold 4: ROC-AUC=0.9432, AUC-PR=0.5027, Precision=0.7557, Recall=0.3097
+--- TỔNG KẾT OOF ---
+OOF ROC-AUC   : 0.9475
+OOF AUC-PR    : 0.5136
+OOF Precision : 0.7568
+OOF Recall    : 0.3134
+============================================================
+
+============================================================
+LIGHTGBM 5-FOLD EXACT TARGET ENCODING (TRAINED MODEL)
+--- KẾT QUẢ TỪNG FOLD ---
+Fold 0: ROC-AUC=0.9476, AUC-PR=0.5093, Precision=0.7455, Recall=0.3047
+Fold 1: ROC-AUC=0.9503, AUC-PR=0.5234, Precision=0.7527, Recall=0.3229
+Fold 2: ROC-AUC=0.9538, AUC-PR=0.5393, Precision=0.7878, Recall=0.3208
+Fold 3: ROC-AUC=0.9494, AUC-PR=0.5195, Precision=0.7560, Recall=0.3075
+Fold 4: ROC-AUC=0.9434, AUC-PR=0.5079, Precision=0.7371, Recall=0.3178
+--- TỔNG KẾT OOF ---
+OOF ROC-AUC   : 0.9488
+OOF AUC-PR    : 0.5195
+OOF Precision : 0.7556
+OOF Recall    : 0.3147
+============================================================
+
+============================================================
+LIGHTGBM 5-FOLD EXACT TARGET ENCODING (TRAINED MODEL)
+--- KẾT QUẢ TỪNG FOLD ---
+Fold 0: ROC-AUC=0.9473, AUC-PR=0.5092, Precision=0.7608, Recall=0.3021
+Fold 1: ROC-AUC=0.9503, AUC-PR=0.5235, Precision=0.7465, Recall=0.3238
+Fold 2: ROC-AUC=0.9538, AUC-PR=0.5391, Precision=0.7886, Recall=0.3255
+Fold 3: ROC-AUC=0.9495, AUC-PR=0.5204, Precision=0.7526, Recall=0.3071
+Fold 4: ROC-AUC=0.9437, AUC-PR=0.5055, Precision=0.7410, Recall=0.3097
+--- TỔNG KẾT OOF ---
+OOF ROC-AUC   : 0.9489
+OOF AUC-PR    : 0.5193
+OOF Precision : 0.7578
+OOF Recall    : 0.3136
+============================================================
+
+============================================================
+LIGHTGBM 5-FOLD EXACT TARGET ENCODING (TRAINED MODEL)
+--- KẾT QUẢ TỪNG FOLD ---
+Fold 0: ROC-AUC=0.9476, AUC-PR=0.5108, Precision=0.7580, Recall=0.3055
+Fold 1: ROC-AUC=0.9503, AUC-PR=0.5237, Precision=0.7456, Recall=0.3272
+Fold 2: ROC-AUC=0.9538, AUC-PR=0.5421, Precision=0.7865, Recall=0.3246
+Fold 3: ROC-AUC=0.9496, AUC-PR=0.5239, Precision=0.7676, Recall=0.3165
+Fold 4: ROC-AUC=0.9438, AUC-PR=0.5044, Precision=0.7379, Recall=0.3131
+--- TỔNG KẾT OOF ---
+OOF ROC-AUC   : 0.9490
+OOF AUC-PR    : 0.5206
+OOF Precision : 0.7588
+OOF Recall    : 0.3174
+============================================================
+
+EXACT TE + DIGIT TE
+=======================================================
+ fold  ROC-AUC   AUC-PR  Precision   Recall  best_iter
+    0 0.948985 0.519908   0.757796 0.311938       1570
+    1 0.950690 0.531662   0.763725 0.333191       1686
+    2 0.955668 0.548971   0.780876 0.335329       1788
+    3 0.950655 0.535220   0.771694 0.319504       1118
+    4 0.945097 0.515500   0.750513 0.312660       1537
+-------------------------------------------------------
+OVERALL 5-FOLD OOF ROC-AUC   : 0.950188
+OVERALL 5-FOLD OOF AUC-PR    : 0.529975
+OVERALL 5-FOLD OOF PRECISION : 0.76502
+OVERALL 5-FOLD OOF RECALL    : 0.32253

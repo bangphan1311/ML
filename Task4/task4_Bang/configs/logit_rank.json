@@ -1,0 +1,17 @@
+{
+  "method": "logit_rank_blending",
+  "models": [
+    "LightGBM",
+    "CatBoost"
+  ],
+  "folds": 5,
+  "features": 222,
+  "te_smoothing": 20,
+  "rank_method": "average",
+  "percentile": "rank / (n + 1)",
+  "weight_step": 0.1,
+  "weight_lightgbm": 0.6,
+  "weight_catboost": 0.4,
+  "selection_metric": "OOF ROC-AUC",
+  "test_aggregation": "mean probability across folds before ranking"
+}

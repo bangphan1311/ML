@@ -1,0 +1,5 @@
+model,count_scope,oof_roc_auc
+GLM_log_count,train,0.950322
+LightGBM_control,train,0.950460
+GLMBoost,train,0.950826
+GLMBoost_pooled,train+test,0.950822

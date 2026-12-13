@@ -1,0 +1,17 @@
+{
+  "method": "logistic_stacking",
+  "inputs": [
+    "LightGBM",
+    "CatBoost",
+    "RealMLP"
+  ],
+  "realmlp_version": "exact_digit_te",
+  "input_transform": "logit(clip(p, 1e-7, 1-1e-7))",
+  "scaler": "StandardScaler",
+  "C": 1.0,
+  "solver": "lbfgs",
+  "max_iter": 1000,
+  "random_state": 42,
+  "training_predictions": "base-model OOF",
+  "independent_stacking_auc": null
+}

@@ -1,0 +1,6 @@
+model,oof_roc_auc,oof_ap,public_lb,private_lb,source
+LightGBM,0.9505796761,0.5292305574,,,notebook
+CatBoost,0.9501879067,0.5299752478,,,notebook
+RealMLP,0.9481628368,0.5209364538,,,notebook
+LogitRank_60_40,0.9507768851,0.531894,,,notebook
+LogisticStacking,,,0.95107,0.94809,user-reported leaderboard

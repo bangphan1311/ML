@@ -180,3 +180,12 @@ OVERALL 5-FOLD OOF ROC-AUC   : 0.950188
 OVERALL 5-FOLD OOF AUC-PR    : 0.529975
 OVERALL 5-FOLD OOF PRECISION : 0.76502
 OVERALL 5-FOLD OOF RECALL    : 0.32253
+
+Nested-CV CATBOOST results with raw features + quantile TE:
+fold  train_rows  valid_rows  roc_auc  average_precision
+   0      559968      139992 0.942961           0.492659
+   1      559968      139992 0.946195           0.506676
+   2      559968      139992 0.949704           0.518556
+   3      559968      139992 0.944513           0.505627
+   4      559968      139992 0.940658           0.491567
+ OOF      699960      699960 0.944742           0.502786

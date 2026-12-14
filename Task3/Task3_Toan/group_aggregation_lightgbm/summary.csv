@@ -1,0 +1,2 @@
+model,oof_roc_auc,oof_pr_auc
+lightgbm,0.9450437004123303,0.4949080672398414

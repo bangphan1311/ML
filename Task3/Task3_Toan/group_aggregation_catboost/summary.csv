@@ -1,0 +1,2 @@
+model,oof_roc_auc,oof_pr_auc
+catboost,0.9452912181955492,0.5054572244370231

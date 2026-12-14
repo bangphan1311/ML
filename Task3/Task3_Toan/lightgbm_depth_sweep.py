@@ -6,11 +6,17 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
 
+from depth_sweep_features import (
+    build_fold_features,
+    build_global_frequency_features,
+    build_gpt2_token_features,
+)
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 TRAIN_PATH = PROJECT_ROOT / "Task1" / "task1_Toan" / "train.csv"
 TEST_PATH = PROJECT_ROOT / "Task1" / "task1_Toan" / "test.csv"
-OUTPUT_DIR = Path(__file__).resolve().parent / "lightgbm_depth_sweep"
+OUTPUT_DIR = Path(__file__).resolve().parent / "lightgbm_depth_sweep_engineered"
 
 TARGET = "is_fraud"
 ID_COLUMN = "id"
@@ -73,10 +79,19 @@ def main():
     train = pd.read_csv(TRAIN_PATH)
     test = pd.read_csv(TEST_PATH)
     feature_columns = validate_data(train, test)
-    labels = train[TARGET].astype("int8")
+    labels = train[TARGET].astype("int8").to_numpy()
     fold_values = sorted(train[FOLD_COLUMN].unique())
     if len(fold_values) < 2:
         raise ValueError("At least two existing folds are required.")
+
+    token_features, token_train_rows = build_gpt2_token_features(
+        TRAIN_PATH, TEST_PATH
+    )
+    if token_train_rows != len(train):
+        raise RuntimeError("GPT-2 token data does not align with train.csv.")
+    frequency_features, test_offset = build_global_frequency_features(
+        train, test, feature_columns
+    )
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     print(f"Train rows={len(train):,}; test rows={len(test):,}; folds={fold_values}")
@@ -84,31 +99,48 @@ def main():
         f"LightGBM max_depths={MAX_DEPTHS}; num_leaves=31; "
         f"early stopping={EARLY_STOPPING_ROUNDS}"
     )
+    print("Building exact/digit/GPT-2, frequency, nested target, and group features.")
+    results = {
+        max_depth: {
+            "oof": np.full(len(train), np.nan, dtype=np.float64),
+            "test": np.zeros(len(test), dtype=np.float64),
+            "metrics": [],
+        }
+        for max_depth in MAX_DEPTHS
+    }
 
-    for max_depth in MAX_DEPTHS:
-        depth_dir = OUTPUT_DIR / f"max_depth_{max_depth}"
-        depth_dir.mkdir(parents=True, exist_ok=True)
-        oof_predictions = np.full(len(train), np.nan, dtype=np.float64)
-        test_predictions = np.zeros(len(test), dtype=np.float64)
-        metric_rows = []
+    for fold_number, fold_value in enumerate(fold_values):
+        started = time.time()
+        valid_mask = train[FOLD_COLUMN].to_numpy() == fold_value
+        train_indices = np.flatnonzero(~valid_mask)
+        valid_indices = np.flatnonzero(valid_mask)
+        if not len(train_indices) or not len(valid_indices):
+            raise ValueError(
+                f"Fold {fold_value!r} has an empty train/validation partition."
+            )
 
-        for fold_number, fold_value in enumerate(fold_values):
-            started = time.time()
-            valid_mask = train[FOLD_COLUMN] == fold_value
-            outer_train = train.loc[~valid_mask]
-            outer_valid = train.loc[valid_mask]
-            if outer_train.empty or outer_valid.empty:
-                raise ValueError(
-                    f"Fold {fold_value!r} has an empty train/validation partition."
-                )
+        X_train, X_valid, X_test = build_fold_features(
+            train=train,
+            test=test,
+            labels=labels,
+            train_indices=train_indices,
+            valid_indices=valid_indices,
+            feature_columns=feature_columns,
+            categorical_columns=CAT_COLUMNS,
+            token_features=token_features,
+            frequency_features=frequency_features,
+            test_offset=test_offset,
+        )
+        model_feature_columns = list(X_train.columns)
+        X_train = prepare_features(X_train, X_train, model_feature_columns)
+        X_valid = prepare_features(X_train, X_valid, model_feature_columns)
+        X_test = prepare_features(X_train, X_test, model_feature_columns)
+        y_train = labels[train_indices]
+        y_valid = labels[valid_indices]
+        fold_seed = SEED + fold_number
 
-            X_train = prepare_features(outer_train, outer_train, feature_columns)
-            X_valid = prepare_features(outer_train, outer_valid, feature_columns)
-            X_test = prepare_features(outer_train, test, feature_columns)
-            y_train = labels.loc[outer_train.index]
-            y_valid = labels.loc[outer_valid.index]
-            fold_seed = SEED + fold_number
-
+        for max_depth in MAX_DEPTHS:
+            depth_started = time.time()
             model = lgb.LGBMClassifier(
                 **MODEL_PARAMS,
                 max_depth=max_depth,
@@ -129,14 +161,14 @@ def main():
             )
             valid_probability = model.predict_proba(X_valid)[:, 1]
             test_probability = model.predict_proba(X_test)[:, 1]
-            oof_predictions[valid_mask.to_numpy()] = valid_probability
-            test_predictions += test_probability / len(fold_values)
+            results[max_depth]["oof"][valid_indices] = valid_probability
+            results[max_depth]["test"] += test_probability / len(fold_values)
 
-            metric_rows.append(
+            results[max_depth]["metrics"].append(
                 {
                     "fold": str(fold_value),
-                    "train_rows": len(outer_train),
-                    "valid_rows": len(outer_valid),
+                    "train_rows": len(train_indices),
+                    "valid_rows": len(valid_indices),
                     "roc_auc": roc_auc_score(y_valid, valid_probability),
                     "average_precision": average_precision_score(
                         y_valid, valid_probability
@@ -149,11 +181,20 @@ def main():
             del model
             print(
                 f"max_depth={max_depth}, fold={fold_value}: "
-                f"ROC-AUC={metric_rows[-1]['roc_auc']:.6f}, "
-                f"AP={metric_rows[-1]['average_precision']:.6f}, "
-                f"elapsed={time.time() - started:.1f}s"
+                f"ROC-AUC={results[max_depth]['metrics'][-1]['roc_auc']:.6f}, "
+                f"AP={results[max_depth]['metrics'][-1]['average_precision']:.6f}, "
+                f"elapsed={time.time() - depth_started:.1f}s"
             )
 
+        del X_train, X_valid, X_test
+        print(f"Completed fold={fold_value} feature preparation in {time.time() - started:.1f}s")
+
+    for max_depth in MAX_DEPTHS:
+        depth_dir = OUTPUT_DIR / f"max_depth_{max_depth}"
+        depth_dir.mkdir(parents=True, exist_ok=True)
+        oof_predictions = results[max_depth]["oof"]
+        test_predictions = results[max_depth]["test"]
+        metric_rows = results[max_depth]["metrics"]
         if np.isnan(oof_predictions).any():
             raise RuntimeError(
                 f"max_depth={max_depth} is missing one or more OOF predictions."

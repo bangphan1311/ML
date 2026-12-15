@@ -31,7 +31,6 @@ MODEL_PARAMS = {
     "boosting_type": "gbdt",
     "n_estimators": 2000,
     "learning_rate": 0.05,
-    "num_leaves": 31,
     "n_jobs": -1,
     "verbosity": -1,
 }
@@ -96,7 +95,7 @@ def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     print(f"Train rows={len(train):,}; test rows={len(test):,}; folds={fold_values}")
     print(
-        f"LightGBM max_depths={MAX_DEPTHS}; num_leaves=31; "
+        f"LightGBM max_depths={MAX_DEPTHS}; "
         f"early stopping={EARLY_STOPPING_ROUNDS}"
     )
     print("Building exact/digit/GPT-2, frequency, nested target, and group features.")

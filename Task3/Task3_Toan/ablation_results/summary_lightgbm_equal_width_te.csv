@@ -1,0 +1,2 @@
+backend,method,roc_auc_oof,average_precision_oof,iterations,folds
+lightgbm,equal_width_te,0.943259821950481,0.47522463095033746,300,5

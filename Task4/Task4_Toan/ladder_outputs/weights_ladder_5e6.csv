@@ -1,0 +1,7 @@
+model,single_oof_auc,final_weight
+GLM_LightGBM/glm_gbdt,0.9506384030390036,0.347098752
+own_models/lgb_nested_digit_te_dae,0.9502140703786299,0.23139916800000002
+GLM_LGBM/glm_gbdt,0.9505404282182991,0.12320000000000002
+lgb_nested_digit_te_exact_te/lgb_nested_digit_te,0.9505790700184853,0.12
+own_models/catboost_digit_te,0.9474583126877874,0.11019008
+own_models/catboost_1to10_fe_agg,0.9486094621089916,0.06811199999999999

@@ -1,0 +1,5 @@
+﻿group,transaction_count,velocity_score_median,merchant_risk_score_median,cvv_retry_count_mean,no_authentication_pct,gaming_gift_cards_crypto_pct
+Sót,6873,24.9,43.3,0.3294,27.92,13.18
+Bắt được,4816,29.6,48.4,0.8821,49.9,22.74
+Thường,685704,18.5,33.9,0.0752,8.99,4.47
+Báo nhầm,2567,28.7,48.8,0.6942,42.77,22.28

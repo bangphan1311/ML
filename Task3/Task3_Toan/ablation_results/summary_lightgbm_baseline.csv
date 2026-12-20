@@ -1,0 +1,2 @@
+backend,method,roc_auc_oof,average_precision_oof,iterations,folds
+lightgbm,baseline,0.9428341733501221,0.4639619617542259,300,5

@@ -1,0 +1,9 @@
+model,family,single_oof_auc,selected_in_seeds,mean_weight_10seeds
+GLM_LightGBM/glm_gbdt,LightGBM,0.9506384030390036,10,0.2241486035966026
+own_models/lgb_nested_digit_te_dae,LightGBM,0.9502140703786299,10,0.18186448937435898
+own_models/lgb_nested_digit_te,LightGBM,0.9505647657123127,10,0.12267790658730769
+GLM_Catboost/glm_gbdt,CatBoost,0.9501606149002053,10,0.1084824589989423
+GLM_LGBM/glm_gbdt,LightGBM,0.9505404282182991,10,0.10679030496406407
+lgb_nested_digit_te_exact_te/lgb_nested_digit_te,LightGBM,0.9505790700184853,9,0.09737277374875
+own_models/catboost_digit_te,CatBoost,0.9474583126877874,10,0.09440895858344872
+own_models/catboost_1to10_fe_agg,CatBoost,0.9486094621089916,10,0.06425450414652564

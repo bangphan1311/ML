@@ -1,0 +1,3 @@
+﻿id,description,is_fraud,glm_rank,ms_rrb_rank,amount_usd,merchant_category,channel,auth_method,cvv_retry_count,velocity_score,is_new_merchant
+630051,Gian lan bi ca hai mo hinh bo sot,1,30930,30217,14.64,Fuel,Contactless,No Authentication,0,27.8,False
+319344,Gian lan chi MS-RRB dua vao Top 1%,1,7875,6673,7.59,Gaming,Online,OTP,1,35.4,True

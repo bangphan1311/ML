@@ -1,0 +1,42 @@
+{
+  "encoding": "categorical_low_cardinality_and_combinations",
+  "low_cardinality_cols": [
+    "cvv_retry_count",
+    "prior_disputes",
+    "day_of_week",
+    "txn_count_last_24h",
+    "time_of_day_hour"
+  ],
+  "low_cardinality_cat_cols": [
+    "cat_cvv_retry_count",
+    "cat_prior_disputes",
+    "cat_day_of_week",
+    "cat_txn_count_last_24h",
+    "cat_time_of_day_hour"
+  ],
+  "combo_cat_cols": [
+    "cat_channel_x_auth_method",
+    "cat_card_type_x_auth_method"
+  ],
+  "cat_cols": [
+    "merchant_category",
+    "card_type",
+    "auth_method",
+    "channel",
+    "device_type",
+    "cat_cvv_retry_count",
+    "cat_prior_disputes",
+    "cat_day_of_week",
+    "cat_txn_count_last_24h",
+    "cat_time_of_day_hour",
+    "cat_channel_x_auth_method",
+    "cat_card_type_x_auth_method"
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}

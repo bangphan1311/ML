@@ -1,0 +1,2 @@
+backend,method,roc_auc_oof,average_precision_oof,iterations,folds
+lightgbm,lowcard_combo,0.9423811749626,0.46876970435878784,300,5

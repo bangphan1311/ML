@@ -1,0 +1,9 @@
+﻿metric,count,percentage,description
+Top 1% budget,7000.0,1.0000571461226355,Giao dich duoc canh bao
+GLM-LightGBM detected,4656.0,39.83232098554196,Recall@Top 1%
+MS-RRB detected,4665.0,39.90931645136453,Recall@Top 1%
+Both detected,4505.0,,Gian lan ca hai cung phat hien
+Only GLM-LightGBM,151.0,,Chi GLM phat hien
+Only MS-RRB,160.0,,Chi MS-RRB phat hien
+Both missed,6873.0,,Gian lan ca hai cung bo sot
+Theoretical maximum recall,,59.885362306441955,Neu ca 7000 canh bao deu la gian lan

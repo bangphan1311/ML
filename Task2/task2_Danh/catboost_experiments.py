@@ -5,15 +5,8 @@ Biến thể:
   freq     : baseline + frequency của 5 cột phân loại + cột ghép channel x auth_method
   cat      : baseline + bản categorical của 5 cột số ít giá trị + 2 cột ghép (channel x auth_method, card_type x auth_method)
 
-Chạy đủ (OOF + AUC từng fold + thời gian):
-    python catboost_experiments.py --train train.csv --threads -1
-Thêm dự đoán test (trung bình 5 fold) cho ứng viên tốt:
-    python catboost_experiments.py --train train.csv --test test.csv --variants freq --threads -1
-Thử nhanh để kiểm tra code (khoảng 1 phút):
-    python catboost_experiments.py --train train.csv --smoke
 
-Kết quả được lưu dần vào thư mục cache/, nên nếu bị dừng giữa chừng chạy lại sẽ bỏ qua phần đã xong.
-Mọi thống kê (tần suất, danh sách giá trị) chỉ học trên train của từng fold.
+
 """
 import argparse
 import json

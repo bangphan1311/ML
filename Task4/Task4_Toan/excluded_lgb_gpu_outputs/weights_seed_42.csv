@@ -1,0 +1,10 @@
+model,family,single_oof_auc,weight,stage
+GLM_LightGBM/glm_gbdt,LightGBM,0.9506384030390036,0.2560745113525641,ladder_step_02
+own_models/lgb_nested_digit_te_dae,LightGBM,0.9502140703786299,0.18713009892316662,init_rescue_pair
+GLM_Catboost/glm_gbdt,CatBoost,0.9501606149002053,0.17273547592907693,init_rescue_pair
+lgb_nested_digit_te_exact_te/lgb_nested_digit_te,LightGBM,0.9505790700184853,0.16239906410256416,ladder_step_03
+own_models/catboost_digit_te,CatBoost,0.9474583126877874,0.10968985232051283,ladder_step_02
+own_models/catboost_1to10_fe_agg,CatBoost,0.9486094621089916,0.05080455174384615,ladder_step_01
+GLM_LGBM/glm_gbdt,LightGBM,0.9505404282182991,0.04751282051282051,rescued_after_3strikes
+own_models/realmlp_exact_digit_te,RealMLP,0.948162836776433,0.012701137935961537,ladder_step_01
+own_models/mlp_1to10_fe_agg,NeuralNet,0.9301063251205537,0.0009524871794871796,ladder_step_03

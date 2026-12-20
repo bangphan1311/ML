@@ -1,0 +1,8 @@
+model,family,single_oof_auc,weight,stage
+own_models/lgb_nested_digit_te,LightGBM,0.9505647657123127,0.27246331029487186,ladder_step_01
+GLM_LightGBM/glm_gbdt,LightGBM,0.9506384030390036,0.203694441498077,init_rescue_pair
+GLM_LGBM/glm_gbdt,LightGBM,0.9505404282182991,0.1536642277967949,init_rescue_pair
+own_models/catboost_digit_te,CatBoost,0.9474583126877874,0.126413,ladder_step_02
+GLM_Catboost/glm_gbdt,CatBoost,0.9501606149002053,0.09577937938461539,ladder_step_01
+lgb_nested_digit_te_exact_te/lgb_nested_digit_te,LightGBM,0.9505790700184853,0.07408820512820513,ladder_step_02
+own_models/catboost_1to10_fe_agg,CatBoost,0.9486094621089916,0.0738974358974359,ladder_step_03

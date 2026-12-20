@@ -1,0 +1,77 @@
+Model pool after exclusions: RealMLP + MLP
+================================================================================================
+🚀 CHẠY MULTI-SEED GROUP LADDER (DUYỆT TRỌNG SỐ) | 10 seeds | min_gain=5.0e-06
+================================================================================================
+  [Init Random Pair] (GLM_Catboost/glm_gbdt [0.40] + own_models/lgb_nested_digit_te [0.60]) -> Init AUC = 0.950906
+  [Step 01] + own_models/catboost_digit_te (w=0.138) + GLM_LGBM/glm_gbdt (w=0.245) -> AUC = 0.951044 (+0.000138)
+  [Step 02] + own_models/catboost_1to10_fe_agg (w=0.068) + GLM_LightGBM/glm_gbdt (w=0.223) -> AUC = 0.951100 (+0.000056)
+  [Step 03] + lgb_nested_digit_te_exact_te/lgb_nested_digit_te (w=0.001) + own_models/lgb_nested_digit_te_dae (w=0.196) -> AUC = 0.951147 (+0.000047)
+[Seed 01/10 | seed=42 ] Models: 08 (Rescued: 0) | Seed OOF ROC-AUC/AP = 0.951147/0.533999 -> Đã lưu submission_seed_42.csv & weights_seed_42.csv (13.8s)
+[Seed 02/10 | seed=101] Models: 08 (Rescued: 0) | Seed OOF ROC-AUC/AP = 0.951172/0.534021 -> Đã lưu submission_seed_101.csv & weights_seed_101.csv (13.3s)
+[Seed 03/10 | seed=202] Models: 08 (Rescued: 0) | Seed OOF ROC-AUC/AP = 0.951167/0.533984 -> Đã lưu submission_seed_202.csv & weights_seed_202.csv (13.3s)
+[Seed 04/10 | seed=303] Models: 08 (Rescued: 0) | Seed OOF ROC-AUC/AP = 0.951166/0.533932 -> Đã lưu submission_seed_303.csv & weights_seed_303.csv (13.5s)
+[Seed 05/10 | seed=404] Models: 08 (Rescued: 0) | Seed OOF ROC-AUC/AP = 0.951160/0.534028 -> Đã lưu submission_seed_404.csv & weights_seed_404.csv (13.2s)
+[Seed 06/10 | seed=505] Models: 07 (Rescued: 1) | Seed OOF ROC-AUC/AP = 0.951138/0.533888 -> Đã lưu submission_seed_505.csv & weights_seed_505.csv (26.5s)
+[Seed 07/10 | seed=606] Models: 08 (Rescued: 0) | Seed OOF ROC-AUC/AP = 0.951162/0.533946 -> Đã lưu submission_seed_606.csv & weights_seed_606.csv (13.3s)
+[Seed 08/10 | seed=707] Models: 08 (Rescued: 0) | Seed OOF ROC-AUC/AP = 0.951149/0.533899 -> Đã lưu submission_seed_707.csv & weights_seed_707.csv (13.3s)
+[Seed 09/10 | seed=808] Models: 08 (Rescued: 0) | Seed OOF ROC-AUC/AP = 0.951130/0.534024 -> Đã lưu submission_seed_808.csv & weights_seed_808.csv (13.2s)
+[Seed 10/10 | seed=909] Models: 08 (Rescued: 0) | Seed OOF ROC-AUC/AP = 0.951136/0.534126 -> Đã lưu submission_seed_909.csv & weights_seed_909.csv (13.2s)
+================================================================================================
+🏆 KẾT QUẢ TỔNG HỢP 10 SEEDS (RANK AVERAGE)
+   • Best Single Model AUC : 0.950638 (GLM_LightGBM/glm_gbdt)
+   • Mean Single-Seed AUC  : 0.951153
+   • Best Single-Seed AUC  : 0.951172
+   • 10-Seed Bagged AUC    : 0.951163 (Delta vs Best Single = +0.000525) | PR-AUC = 0.534058
+================================================================================================
+
+
+Model pool after exclusions: lgb-dae
+================================================================================================
+🚀 CHẠY MULTI-SEED GROUP LADDER (DUYỆT TRỌNG SỐ) | 10 seeds | min_gain=5.0e-06
+================================================================================================
+  [Init Random Pair] (GLM_Catboost/glm_gbdt [0.40] + own_models/lgb_nested_digit_te [0.60]) -> Init AUC = 0.950906
+  [Step 01] + own_models/catboost_1to10_fe_agg (w=0.105) + own_models/realmlp_exact_digit_te (w=0.011) -> AUC = 0.950939 (+0.000032)
+  [Step 02] + GLM_LightGBM/glm_gbdt (w=0.324) + own_models/catboost_digit_te (w=0.134) -> AUC = 0.951105 (+0.000167)
+  [Step 03] + lgb_nested_digit_te_exact_te/lgb_nested_digit_te (w=0.131) + own_models/mlp_1to10_fe_agg (w=0.001) -> AUC = 0.951117 (+0.000012)
+  [Rescue] + GLM_LGBM/glm_gbdt (w=0.064) -> AUC = 0.951120
+[Seed 01/10 | seed=42 ] Models: 09 (Rescued: 1) | Seed OOF ROC-AUC/AP = 0.951120/0.533856 -> Đã lưu submission_seed_42.csv & weights_seed_42.csv (23.2s)
+[Seed 02/10 | seed=101] Models: 09 (Rescued: 0) | Seed OOF ROC-AUC/AP = 0.951119/0.533894 -> Đã lưu submission_seed_101.csv & weights_seed_101.csv (17.5s)
+[Seed 03/10 | seed=202] Models: 09 (Rescued: 0) | Seed OOF ROC-AUC/AP = 0.951120/0.533823 -> Đã lưu submission_seed_202.csv & weights_seed_202.csv (18.1s)
+[Seed 04/10 | seed=303] Models: 09 (Rescued: 0) | Seed OOF ROC-AUC/AP = 0.951121/0.533839 -> Đã lưu submission_seed_303.csv & weights_seed_303.csv (17.7s)
+[Seed 05/10 | seed=404] Models: 09 (Rescued: 1) | Seed OOF ROC-AUC/AP = 0.951106/0.533943 -> Đã lưu submission_seed_404.csv & weights_seed_404.csv (23.8s)
+[Seed 06/10 | seed=505] Models: 09 (Rescued: 0) | Seed OOF ROC-AUC/AP = 0.951121/0.533847 -> Đã lưu submission_seed_505.csv & weights_seed_505.csv (18.3s)
+[Seed 07/10 | seed=606] Models: 09 (Rescued: 1) | Seed OOF ROC-AUC/AP = 0.951092/0.533832 -> Đã lưu submission_seed_606.csv & weights_seed_606.csv (24.6s)
+[Seed 08/10 | seed=707] Models: 09 (Rescued: 1) | Seed OOF ROC-AUC/AP = 0.951112/0.533750 -> Đã lưu submission_seed_707.csv & weights_seed_707.csv (24.4s)
+[Seed 09/10 | seed=808] Models: 09 (Rescued: 0) | Seed OOF ROC-AUC/AP = 0.951114/0.533859 -> Đã lưu submission_seed_808.csv & weights_seed_808.csv (17.7s)
+[Seed 10/10 | seed=909] Models: 09 (Rescued: 0) | Seed OOF ROC-AUC/AP = 0.951111/0.533953 -> Đã lưu submission_seed_909.csv & weights_seed_909.csv (18.1s)
+================================================================================================
+🏆 KẾT QUẢ TỔNG HỢP 10 SEEDS (RANK AVERAGE)
+   • Best Single Model AUC : 0.950638 (GLM_LightGBM/glm_gbdt)
+   • Mean Single-Seed AUC  : 0.951113
+   • Best Single-Seed AUC  : 0.951121
+   • 10-Seed Bagged AUC    : 0.951121 (Delta vs Best Single = +0.000483) | PR-AUC = 0.533924
+
+   Model pool after exclusions: 7 / 10 models (excluded 3).
+================================================================================================
+🚀 CHẠY MULTI-SEED GROUP LADDER (DUYỆT TRỌNG SỐ) | 10 seeds | min_gain=5.0e-06
+================================================================================================
+  [Init Random Pair] (GLM_Catboost/glm_gbdt [0.75] + own_models/catboost_digit_te [0.25]) -> Init AUC = 0.950535
+  [Step 01] + own_models/catboost_1to10_fe_agg (w=0.095) + own_models/lgb_nested_digit_te (w=0.450) -> AUC = 0.951017 (+0.000482)
+  [Step 02] + lgb_nested_digit_te_exact_te/lgb_nested_digit_te (w=0.142) + GLM_LGBM/glm_gbdt (w=0.185) -> AUC = 0.951059 (+0.000042)
+  [Step 03] + GLM_LightGBM/glm_gbdt (w=0.206) -> AUC = 0.951092 (+0.000033)
+[Seed 01/10 | seed=42 ] Models: 07 (Rescued: 0) | Seed OOF ROC-AUC/AP = 0.951092/0.533911 -> Đã lưu submission_seed_42.csv & weights_seed_42.csv (13.1s)
+[Seed 02/10 | seed=101] Models: 07 (Rescued: 0) | Seed OOF ROC-AUC/AP = 0.951125/0.533704 -> Đã lưu submission_seed_101.csv & weights_seed_101.csv (12.8s)
+[Seed 03/10 | seed=202] Models: 07 (Rescued: 0) | Seed OOF ROC-AUC/AP = 0.951122/0.533749 -> Đã lưu submission_seed_202.csv & weights_seed_202.csv (13.1s)
+[Seed 04/10 | seed=303] Models: 07 (Rescued: 0) | Seed OOF ROC-AUC/AP = 0.951124/0.533764 -> Đã lưu submission_seed_303.csv & weights_seed_303.csv (13.3s)
+[Seed 05/10 | seed=404] Models: 07 (Rescued: 1) | Seed OOF ROC-AUC/AP = 0.951118/0.533776 -> Đã lưu submission_seed_404.csv & weights_seed_404.csv (19.9s)
+[Seed 06/10 | seed=505] Models: 07 (Rescued: 1) | Seed OOF ROC-AUC/AP = 0.951092/0.533767 -> Đã lưu submission_seed_505.csv & weights_seed_505.csv (19.5s)
+[Seed 07/10 | seed=606] Models: 07 (Rescued: 1) | Seed OOF ROC-AUC/AP = 0.951094/0.533846 -> Đã lưu submission_seed_606.csv & weights_seed_606.csv (19.1s)
+[Seed 08/10 | seed=707] Models: 07 (Rescued: 1) | Seed OOF ROC-AUC/AP = 0.951124/0.533636 -> Đã lưu submission_seed_707.csv & weights_seed_707.csv (19.0s)
+[Seed 09/10 | seed=808] Models: 07 (Rescued: 0) | Seed OOF ROC-AUC/AP = 0.951091/0.534034 -> Đã lưu submission_seed_808.csv & weights_seed_808.csv (13.3s)
+[Seed 10/10 | seed=909] Models: 07 (Rescued: 1) | Seed OOF ROC-AUC/AP = 0.951125/0.533905 -> Đã lưu submission_seed_909.csv & weights_seed_909.csv (20.0s)
+================================================================================================
+🏆 KẾT QUẢ TỔNG HỢP 10 SEEDS (RANK AVERAGE)
+   • Best Single Model AUC : 0.950638 (GLM_LightGBM/glm_gbdt)
+   • Mean Single-Seed AUC  : 0.951111
+   • Best Single-Seed AUC  : 0.951125
+   • 10-Seed Bagged AUC    : 0.951122 (Delta vs Best Single = +0.000484) | PR-AUC = 0.533893
